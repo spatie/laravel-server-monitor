@@ -63,4 +63,4 @@ Here's an example of the structure that json file should have:
 
 ## Manually modifying hosts and checks
 
-Instead of using artisan commands you may opt to [manually configure](https://docs.spatie.be/laravel-server-monitor/v1/advanced-usage/manually-configure-hosts-and-checks) the hosts and checks in the database
+Instead of using artisan commands you may opt to [manually configure](https://spatie.be/docs/laravel-server-monitor/v1/advanced-usage/manually-configure-hosts-and-checks) the hosts and checks in the database

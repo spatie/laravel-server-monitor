@@ -3,7 +3,7 @@ title: Customizing notifications
 weight: 3
 ---
 
-This package leverages [Laravel's native notification capabilites](https://laravel.com/docs/5.4/notifications) to send out [notifications](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/notifications-and-events). 
+This package leverages [Laravel's native notification capabilites](https://laravel.com/docs/5.4/notifications) to send out [notifications](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/notifications-and-events). 
 
 ```php
 'notifications' => [

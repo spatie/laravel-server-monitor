@@ -3,7 +3,7 @@ title: Built in checks
 weight: 2
 ---
 
-This package comes with a few built in checks and notifications to get you started. Need more? [Write your own](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/writing-your-own-checks), it's easy!
+This package comes with a few built in checks and notifications to get you started. Need more? [Write your own](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/writing-your-own-checks), it's easy!
 
 ### Diskspace
 

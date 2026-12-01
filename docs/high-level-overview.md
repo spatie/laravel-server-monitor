@@ -11,8 +11,8 @@ When a check fails, and on other events, the package can send you a notification
  
 <img src="../images/check-failed.jpg" class="screenshot -slack">
  
-You can specify which channels will send notifications [in the config file](https://docs.spatie.be/laravel-server-monitor/v1/installation-and-setup#basic-installation). By default the package has support for [Slack](https://slack.com/) and mail notifications. Because the package leverages Laravel's native notifications you can use any of the [community supported drivers](https://github.com/laravel-notification-channels) or [write your own](https://laravel.com/docs/5.4/notifications#custom-channels).
+You can specify which channels will send notifications [in the config file](https://spatie.be/docs/laravel-server-monitor/v1/installation-and-setup#basic-installation). By default the package has support for [Slack](https://slack.com/) and mail notifications. Because the package leverages Laravel's native notifications you can use any of the [community supported drivers](https://github.com/laravel-notification-channels) or [write your own](https://laravel.com/docs/5.4/notifications#custom-channels).
  
-Hosts and checks can be added via the [`add-host` artisan command](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/managing-hosts#adding-hosts) or by manually [adding them](https://docs.spatie.be/laravel-server-monitor/v1/advanced-usage/manually-configure-hosts-and-checks) in the `hosts` and `checks` table.
+Hosts and checks can be added via the [`add-host` artisan command](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/managing-hosts#adding-hosts) or by manually [adding them](https://spatie.be/docs/laravel-server-monitor/v1/advanced-usage/manually-configure-hosts-and-checks) in the `hosts` and `checks` table.
 
-This package comes with a few [built in checks](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/built-in-checks). But it's laughably easy to add your [own checks](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/writing-your-own-checks).
+This package comes with a few [built in checks](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/built-in-checks). But it's laughably easy to add your [own checks](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/writing-your-own-checks).

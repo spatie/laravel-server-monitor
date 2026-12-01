@@ -16,9 +16,9 @@
 
 We all dream of servers that need no maintenance at all. But unfortunately in reality this is not the case. Disks can get full, processes can crash, the server can run out of memory...
 
-This package keeps an eye on the health of all your servers. There are a few [checks that come out of the box](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/built-in-checks). [Adding new checks](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/writing-your-own-checks) is a breeze.
+This package keeps an eye on the health of all your servers. There are a few [checks that come out of the box](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/built-in-checks). [Adding new checks](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/writing-your-own-checks) is a breeze.
 
-When something goes wrong it can [notify you](https://docs.spatie.be/laravel-server-monitor/v1/monitoring-basics/notifications-and-events) via Slack or mail.
+When something goes wrong it can [notify you](https://spatie.be/docs/laravel-server-monitor/v1/monitoring-basics/notifications-and-events) via Slack or mail.
 
 ## Support us
 
@@ -30,7 +30,7 @@ We highly appreciate you sending us a postcard from your hometown, mentioning wh
 
 ## Documentation
 
-The full documentation is available on [our documentation site](https://docs.spatie.be/laravel-server-monitor).
+The full documentation is available on [our documentation site](https://spatie.be/docs/laravel-server-monitor).
 
 ## Installation
 
