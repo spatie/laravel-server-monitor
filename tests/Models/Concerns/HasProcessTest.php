@@ -1,7 +1,9 @@
 <?php
 
+use Spatie\ServerMonitor\CheckDefinitions\Diskspace;
 use Spatie\ServerMonitor\Models\Check;
 use Spatie\ServerMonitor\Models\Host;
+use Symfony\Component\Process\Process;
 
 beforeEach(function () {
     $this->createHost('my-host', null, ['diskspace']);
@@ -77,3 +79,22 @@ it('will use the suffix specified in the config file', function () {
 
     expect($this->check->getProcessCommand())->toStartWith("ssh 1.2.3.4 {$suffix} 'bash");
 });
+
+it('passes a command with single quotes to the remote shell as is', function () {
+    $this->app['config']->set('server-monitor.checks.diskspace', CheckWithQuotedCommand::class);
+
+    $processCommand = $this->check->getProcessCommand();
+
+    expect($processCommand)->toStartWith("ssh my-host 'bash");
+
+    // Let a local shell unquote the argument that ssh would hand to the remote shell
+    $remoteArgument = Process::fromShellCommandline('printf %s '.substr($processCommand, strlen('ssh my-host ')));
+    $remoteArgument->mustRun();
+
+    expect($remoteArgument->getOutput())->toContain(PHP_EOL."grep -c 'error' /var/log/app.log".PHP_EOL);
+});
+
+class CheckWithQuotedCommand extends Diskspace
+{
+    public $command = "grep -c 'error' /var/log/app.log";
+}

@@ -42,10 +42,14 @@ trait HasProcess
         if ($sshCommandSuffix) {
             $result .= ' '.$sshCommandSuffix;
         }
-        $result .= " 'bash -se <<$delimiter".PHP_EOL
+        $script = "bash -se <<$delimiter".PHP_EOL
             .'set -e'.PHP_EOL
             .$definition->command().PHP_EOL
-            .$delimiter."'";
+            .$delimiter;
+
+        // The script is passed as one single-quoted argument, so a single quote in a check's
+        // command has to be written as '\'' to end the quoted string, add the quote and reopen it.
+        $result .= " '".str_replace("'", "'\\''", $script)."'";
 
         return $result;
     }
