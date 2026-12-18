@@ -2,6 +2,16 @@
 
 All notable changes to `laravel-server-monitor` will be documented in this file
 
+## 1.10.4 - 2026-12-18
+
+### What's Changed
+
+* Preserve single quotes in check commands sent over SSH by @codemaster844 in https://github.com/spatie/laravel-server-monitor/pull/143.
+
+Check commands now reach SSH as one complete script argument, preserving quotes and UTF-8 text without locale-sensitive escaping. Commands without single quotes remain unchanged.
+
+**Full Changelog**: https://github.com/spatie/laravel-server-monitor/compare/1.10.3...1.10.4
+
 ## 1.10.3 - 2026-07-28
 
 ### What's Changed
