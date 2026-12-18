@@ -1,7 +1,9 @@
 <?php
 
+use Spatie\ServerMonitor\CheckDefinitions\Diskspace;
 use Spatie\ServerMonitor\Models\Check;
 use Spatie\ServerMonitor\Models\Host;
+use Symfony\Component\Process\Process;
 
 beforeEach(function () {
     $this->createHost('my-host', null, ['diskspace']);
@@ -10,9 +12,12 @@ beforeEach(function () {
 });
 
 it('uses the host in the process command', function () {
-    $this->check->getProcessCommand();
-
-    expect($this->check->getProcessCommand())->toStartWith("ssh my-host 'bash");
+    expect($this->check->getProcessCommand())->toBe(
+        "ssh my-host 'bash -se <<EOF-LARAVEL-SERVER-MONITOR".PHP_EOL
+        .'set -e'.PHP_EOL
+        .'df -P .'.PHP_EOL
+        ."EOF-LARAVEL-SERVER-MONITOR'"
+    );
 });
 
 it('uses its host custom port in the process command', function () {
@@ -77,3 +82,37 @@ it('will use the suffix specified in the config file', function () {
 
     expect($this->check->getProcessCommand())->toStartWith("ssh 1.2.3.4 {$suffix} 'bash");
 });
+
+it('passes the check command to ssh as one unchanged script argument', function (string $command) {
+    $definition = new Diskspace();
+    $definition->command = $command;
+    $this->app->instance(Diskspace::class, $definition);
+
+    $locale = setlocale(LC_CTYPE, 0);
+    setlocale(LC_CTYPE, 'C');
+
+    try {
+        $process = Process::fromShellCommandline(
+            'ssh() { printf "%s\\n" "$#" "$1"; printf "%s" "$2"; }; '
+            .$this->check->getProcessCommand()
+        );
+        $process->mustRun();
+
+        expect($process->getOutput())->toBe(
+            "2\nmy-host\nbash -se <<EOF-LARAVEL-SERVER-MONITOR".PHP_EOL
+            .'set -e'.PHP_EOL
+            .$command.PHP_EOL
+            .'EOF-LARAVEL-SERVER-MONITOR'
+        );
+    } finally {
+        setlocale(LC_CTYPE, $locale);
+    }
+})->with([
+    'no quotes' => ['df -P .'],
+    'single quotes' => ["grep -c 'Out of memory' /var/log/syslog"],
+    'double quotes and expansions' => ['printf "%s" "$HOME `id` $(id)"'],
+    'backslashes' => ['printf "%s\\n" C:\\\\logs\\\\app'],
+    'multiple lines and operators' => ["printf first | cat && printf second;\nprintf third"],
+    'quote breakout' => ["'; printf LOCAL_INJECTION; #"],
+    'non-ASCII characters' => ["printf '%s' 'café 日本語 💥'"],
+]);
